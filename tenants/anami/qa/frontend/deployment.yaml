@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: ikedaharket/anami-frontend:c01b8d5
+        image: ikedaharket/anami-frontend:2118464
         ports:
         - containerPort: 80
 ---
