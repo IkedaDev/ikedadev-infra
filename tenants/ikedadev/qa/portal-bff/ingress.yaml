@@ -11,10 +11,10 @@ spec:
   ingressClassName: traefik
   tls:
   - hosts:
-    - bff-qa.ikedadev.com
-    secretName: bff-qa-ikedadev-com-tls
+    - platform-bff-qa.ikedadev.com
+    secretName: platform-bff-qa-ikedadev-com-tls
   rules:
-  - host: bff-qa.ikedadev.com
+  - host: platform-bff-qa.ikedadev.com
     http:
       paths:
       - path: /

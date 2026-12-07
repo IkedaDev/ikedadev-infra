@@ -6,7 +6,7 @@ metadata:
 data:
   NODE_ENV: "production"
   PORT: "8080"
-  BFF_PUBLIC_URL: "https://bff-qa.ikedadev.com"
+  BFF_PUBLIC_URL: "https://platform-bff-qa.ikedadev.com"
   WEB_APP_URL: "https://portal-qa.ikedadev.com"
   CORS_ORIGIN: "https://portal-qa.ikedadev.com"
   GCP_IAM_AUTH: "false"
