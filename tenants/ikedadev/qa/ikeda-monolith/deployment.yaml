@@ -28,6 +28,17 @@ spec:
             name: ikeda-monolith-config
         - secretRef:
             name: ikeda-monolith-secrets
+        env:
+        - name: R2_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: R2_ACCESS_KEY_ID
+        - name: R2_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: R2_SECRET_ACCESS_KEY
         livenessProbe:
           httpGet:
             path: /health
