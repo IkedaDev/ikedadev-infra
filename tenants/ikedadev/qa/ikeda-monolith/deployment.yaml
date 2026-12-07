@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ikeda-monolith
+  namespace: ikedadev-qa
+spec:
+  revisionHistoryLimit: 3
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ikeda-monolith
+  template:
+    metadata:
+      labels:
+        app: ikeda-monolith
+    spec:
+      containers:
+      - name: ikeda-monolith
+        image: ikedaharket/ikeda-monolith:qa-latest # linux/arm64 (migrar luego a qa-<short-sha>)
+        imagePullPolicy: Always
+        ports:
+        - name: http
+          containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: ikeda-monolith-config
+        - secretRef:
+            name: ikeda-monolith-secrets
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "384Mi"
+            cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ikeda-monolith-svc
+  namespace: ikedadev-qa
+spec:
+  selector:
+    app: ikeda-monolith
+  ports:
+  - name: http
+    port: 80
+    targetPort: http

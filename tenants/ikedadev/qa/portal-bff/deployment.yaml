@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-bff
+  namespace: ikedadev-qa
+spec:
+  revisionHistoryLimit: 3
+  replicas: 1 # Requerido: MemorySessionStore en memoria
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: portal-bff
+  template:
+    metadata:
+      labels:
+        app: portal-bff
+    spec:
+      containers:
+      - name: portal-bff
+        image: ikedaharket/portal-bff:qa-latest # linux/arm64 (migrar luego a qa-<short-sha>)
+        imagePullPolicy: Always
+        ports:
+        - name: http
+          containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: portal-bff-config
+        - secretRef:
+            name: portal-bff-secrets
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "300m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal-bff-svc
+  namespace: ikedadev-qa
+spec:
+  selector:
+    app: portal-bff
+  ports:
+  - name: http
+    port: 80
+    targetPort: http

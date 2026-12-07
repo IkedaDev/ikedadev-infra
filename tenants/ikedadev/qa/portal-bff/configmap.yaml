@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: portal-bff-config
+  namespace: ikedadev-qa
+data:
+  NODE_ENV: "production"
+  PORT: "8080"
+  BFF_PUBLIC_URL: "https://bff-qa.ikedadev.com"
+  WEB_APP_URL: "https://portal-qa.ikedadev.com"
+  CORS_ORIGIN: "https://portal-qa.ikedadev.com"
+  GCP_IAM_AUTH: "false"
+  IDENTITY_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/identity"
+  CRM_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/crm"
+  EVENTS_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/events"
+  CATALOG_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/catalog"
+  BOOKINGS_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/bookings"
+  TELEMETRY_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/telemetry"
+  CONTENT_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/content"
+  MEDIA_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/media"
+  BILLING_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/billing"
+  NOTIFICATIONS_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/notifications"
