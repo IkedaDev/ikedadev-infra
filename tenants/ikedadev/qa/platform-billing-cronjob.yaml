@@ -1,3 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-billing-cron-config
+  namespace: ikedadev-qa
+data:
+  # Monolito:      http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/billing
+  # Microservicio: http://billing-api-svc.ikedadev-qa.svc.cluster.local:8088
+  BILLING_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/billing"
+  BFF_INTERNAL_URL: "http://portal-bff-svc.ikedadev-qa.svc.cluster.local"
+  GRACE_PERIOD_DAYS: "3"
+  DAYS_AHEAD: "7"
+---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -22,6 +35,9 @@ spec:
                 runAsUser: 10001
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
+              envFrom:
+                - configMapRef:
+                    name: platform-billing-cron-config
               env:
                 - name: PLATFORM_ADMIN_API_KEY
                   valueFrom:
@@ -34,15 +50,15 @@ spec:
                 - |
                   echo "[1/2] Evaluating due SaaS subscriptions..."
                   curl --fail --silent --show-error -X POST \
-                    "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/billing/v1/platform-subscriptions/process-due" \
+                    "${BILLING_API_URL%/}/v1/platform-subscriptions/process-due" \
                     -H "X-Api-Key: ${PLATFORM_ADMIN_API_KEY}" \
                     -H "Content-Type: application/json" \
-                    -d '{"grace_period_days": 3}'
+                    -d "{\"grace_period_days\": ${GRACE_PERIOD_DAYS:-3}}"
                   echo ""
                   echo "[2/2] Dispatching expiring_soon reminders..."
                   curl --fail --silent --show-error -X POST \
-                    "http://portal-bff-svc.ikedadev-qa.svc.cluster.local/internal/cron/notify-expiring" \
+                    "${BFF_INTERNAL_URL%/}/internal/cron/notify-expiring" \
                     -H "X-Api-Key: ${PLATFORM_ADMIN_API_KEY}" \
                     -H "Content-Type: application/json" \
-                    -d '{"days_ahead": 7}'
+                    -d "{\"days_ahead\": ${DAYS_AHEAD:-7}}"
                   echo ""
