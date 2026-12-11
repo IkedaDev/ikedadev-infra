@@ -4,7 +4,7 @@ metadata:
   name: postgres-db
   namespace: anami-masoterapia-prod
 spec:
-  revisionHistoryLimit: 3
+  revisionHistoryLimit: 1
   replicas: 1
   selector:
     matchLabels:

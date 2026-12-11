@@ -4,7 +4,7 @@ metadata:
   name: ikeda-monolith
   namespace: ikedadev-qa
 spec:
-  revisionHistoryLimit: 3
+  revisionHistoryLimit: 1
   replicas: 1
   strategy:
     type: Recreate

@@ -4,7 +4,7 @@ metadata:
   name: kropy-api-email
   namespace: kropy-prod
 spec:
-  revisionHistoryLimit: 2
+  revisionHistoryLimit: 1
   replicas: 1
   strategy:
     type: Recreate

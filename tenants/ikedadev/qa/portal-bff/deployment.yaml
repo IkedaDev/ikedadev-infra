@@ -4,7 +4,7 @@ metadata:
   name: portal-bff
   namespace: ikedadev-qa
 spec:
-  revisionHistoryLimit: 3
+  revisionHistoryLimit: 1
   replicas: 1 # Requerido: MemorySessionStore en memoria
   strategy:
     type: Recreate
