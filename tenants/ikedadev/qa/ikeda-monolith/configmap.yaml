@@ -18,3 +18,6 @@ data:
   R2_BUCKET_NAME: "ikedadev-platform-qa"
   R2_ENDPOINT_URL: "https://123011b5d4c75f7816dfabe1b5d10902.r2.cloudflarestorage.com"
   R2_PUBLIC_BASE_URL: "https://media-qa.ikedadev.com"
+  BILLING_PUBLIC_WEBHOOK_BASE_URL: "https://api-qa.ikedadev.com/billing"
+  BILLING_OUTBOUND_WEBHOOK_URL: "https://platform-bff-qa.ikedadev.com/internal/webhooks/billing"
+  PLATFORM_COLLECTOR_TENANT_ID: "2d70e384-c2f3-4898-902f-a15ca00f0c7f"

@@ -9,7 +9,7 @@ data:
   BFF_PUBLIC_URL: "https://platform-bff-qa.ikedadev.com"
   WEB_APP_URL: "https://portal-qa.ikedadev.com"
   CORS_ORIGIN: "https://portal-qa.ikedadev.com"
-  GCP_IAM_AUTH: "false"
+  PLATFORM_COLLECTOR_TENANT_ID: "2d70e384-c2f3-4898-902f-a15ca00f0c7f"
   IDENTITY_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/identity"
   CRM_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/crm"
   EVENTS_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/events"

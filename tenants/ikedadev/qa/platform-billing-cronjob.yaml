@@ -1,0 +1,48 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: platform-billing-daily
+  namespace: ikedadev-qa
+spec:
+  schedule: "0 6 * * *" # 06:00 UTC diario
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: billing-cron
+              image: curlimages/curl:8.11.1
+              securityContext:
+                runAsNonRoot: true
+                runAsUser: 10001
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+              env:
+                - name: PLATFORM_ADMIN_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: portal-bff-secrets
+                      key: PLATFORM_ADMIN_API_KEY
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  echo "[1/2] Evaluating due SaaS subscriptions..."
+                  curl --fail --silent --show-error -X POST \
+                    "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/billing/v1/platform-subscriptions/process-due" \
+                    -H "X-Api-Key: ${PLATFORM_ADMIN_API_KEY}" \
+                    -H "Content-Type: application/json" \
+                    -d '{"grace_period_days": 3}'
+                  echo ""
+                  echo "[2/2] Dispatching expiring_soon reminders..."
+                  curl --fail --silent --show-error -X POST \
+                    "http://portal-bff-svc.ikedadev-qa.svc.cluster.local/internal/cron/notify-expiring" \
+                    -H "X-Api-Key: ${PLATFORM_ADMIN_API_KEY}" \
+                    -H "Content-Type: application/json" \
+                    -d '{"days_ahead": 7}'
+                  echo ""
