@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
       - name: ikeda-monolith
-        image: ikedaharket/ikeda-monolith:qa-dc5e992 # linux/arm64 (migrar luego a qa-<short-sha>)
+        image: ikedaharket/ikeda-monolith:qa-1902208 # linux/arm64 (migrar luego a qa-<short-sha>)
         imagePullPolicy: Always
         ports:
         - name: http
