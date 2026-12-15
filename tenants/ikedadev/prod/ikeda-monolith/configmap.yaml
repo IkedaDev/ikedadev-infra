@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ikeda-monolith-config
+  namespace: ikedadev-prod
+data:
+  HOST: "0.0.0.0"
+  PORT: "8080"
+  APP_ENV: "production"
+  JWT_DEV_EPHEMERAL_KEY: "false"
+  AUTH_TRUST_FORWARDED_FOR: "true"
+  ALLOW_INSECURE_HTTP_URLS: "false"
+  ALLOW_INSECURE_SMTP: "false"
+  ALLOW_LOCAL_MEDIA_STORAGE: "false"
+  MONOLITH_DB_MAX_CONNECTIONS: "3"
+  JWT_ISSUER: "ikeda-identity"
+  JWT_KEY_ID: "ikeda-prod-key-1"
+  PUBLIC_BASE_URL: "https://kropy-platform.ikedadev.com"
+  QSTASH_BASE_URL: "https://qstash-us-east-1.upstash.io/v2/publish"
+  CORS_ALLOWED_ORIGINS: "https://kropy-portal.ikedadev.com,https://kropy-bff.ikedadev.com"
+  LOG_FORMAT: "json"
+  RUST_LOG: "info,tower_http=info,sqlx=warn"
+  R2_ACCOUNT_ID: "123011b5d4c75f7816dfabe1b5d10902"
+  R2_BUCKET_NAME: "ikedadev-platform"
+  R2_ENDPOINT_URL: "https://123011b5d4c75f7816dfabe1b5d10902.r2.cloudflarestorage.com"
+  R2_PUBLIC_BASE_URL: "https://kropy-media.ikedadev.com"
+  BILLING_PUBLIC_WEBHOOK_BASE_URL: "https://kropy-platform.ikedadev.com/billing"
+  BILLING_OUTBOUND_WEBHOOK_URL: "https://kropy-bff.ikedadev.com/internal/webhooks/billing"
+  # Descomentar con el UUID del tenant colector de produccion (NO usar el de QA):
+  # PLATFORM_COLLECTOR_TENANT_ID: "<prod-collector-tenant-uuid>"
+  # Descomentar si el envio de correo de plataforma usa Resend en prod:
+  # PLATFORM_EMAIL_PROVIDER: "resend"

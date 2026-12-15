@@ -1,0 +1,161 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ikeda-monolith
+  namespace: ikedadev-prod
+spec:
+  revisionHistoryLimit: 1
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ikeda-monolith
+  template:
+    metadata:
+      labels:
+        app: ikeda-monolith
+    spec:
+      containers:
+      - name: ikeda-monolith
+        image: ikedaharket/ikeda-monolith:prod-latest # linux/arm64 (migrar a prod-<short-sha> via CI)
+        imagePullPolicy: Always
+        ports:
+        - name: http
+          containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: ikeda-monolith-config
+        env:
+        - name: IDENTITY_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: IDENTITY_DATABASE_URL
+        - name: CRM_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: CRM_DATABASE_URL
+        - name: EVENTS_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: EVENTS_DATABASE_URL
+        - name: CATALOG_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: CATALOG_DATABASE_URL
+        - name: BOOKINGS_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: BOOKINGS_DATABASE_URL
+        - name: CONTENT_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: CONTENT_DATABASE_URL
+        - name: MEDIA_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: MEDIA_DATABASE_URL
+        - name: BILLING_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: BILLING_DATABASE_URL
+        - name: NOTIFICATIONS_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: NOTIFICATIONS_DATABASE_URL
+        - name: JWT_PRIVATE_KEY_PEM
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: JWT_PRIVATE_KEY_PEM
+        - name: PREVIEW_TOKEN_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: PREVIEW_TOKEN_SECRET
+        - name: NOTIFICATIONS_ENCRYPTION_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: NOTIFICATIONS_ENCRYPTION_KEY
+        - name: BILLING_OUTBOUND_WEBHOOK_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: BILLING_OUTBOUND_WEBHOOK_SECRET
+        - name: R2_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: R2_ACCESS_KEY_ID
+        - name: R2_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: R2_SECRET_ACCESS_KEY
+        - name: QSTASH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: QSTASH_TOKEN
+        - name: QSTASH_CURRENT_SIGNING_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: QSTASH_CURRENT_SIGNING_KEY
+        - name: QSTASH_NEXT_SIGNING_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: QSTASH_NEXT_SIGNING_KEY
+        - name: RESEND_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: RESEND_API_KEY
+              optional: true
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "384Mi"
+            cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ikeda-monolith-svc
+  namespace: ikedadev-prod
+spec:
+  selector:
+    app: ikeda-monolith
+  ports:
+  - name: http
+    port: 80
+    targetPort: http

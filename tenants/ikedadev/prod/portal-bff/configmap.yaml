@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: portal-bff-config
+  namespace: ikedadev-prod
+data:
+  NODE_ENV: "production"
+  PORT: "8080"
+  GCP_IAM_AUTH: "false"
+  BFF_PUBLIC_URL: "https://kropy-bff.ikedadev.com"
+  WEB_APP_URL: "https://kropy-portal.ikedadev.com"
+  PORTAL_PUBLIC_URL: "https://kropy-portal.ikedadev.com"
+  CORS_ORIGIN: "https://kropy-portal.ikedadev.com"
+  # Descomentar con el UUID del tenant colector de produccion (NO usar el de QA):
+  # PLATFORM_COLLECTOR_TENANT_ID: "<prod-collector-tenant-uuid>"
+  IDENTITY_API_URL: "http://ikeda-monolith-svc.ikedadev-prod.svc.cluster.local/identity"
+  CRM_API_URL: "http://ikeda-monolith-svc.ikedadev-prod.svc.cluster.local/crm"
+  EVENTS_API_URL: "http://ikeda-monolith-svc.ikedadev-prod.svc.cluster.local/events"
+  CATALOG_API_URL: "http://ikeda-monolith-svc.ikedadev-prod.svc.cluster.local/catalog"
+  BOOKINGS_API_URL: "http://ikeda-monolith-svc.ikedadev-prod.svc.cluster.local/bookings"
+  TELEMETRY_API_URL: "http://ikeda-monolith-svc.ikedadev-prod.svc.cluster.local/telemetry"
+  CONTENT_API_URL: "http://ikeda-monolith-svc.ikedadev-prod.svc.cluster.local/content"
+  MEDIA_API_URL: "http://ikeda-monolith-svc.ikedadev-prod.svc.cluster.local/media"
+  BILLING_API_URL: "http://ikeda-monolith-svc.ikedadev-prod.svc.cluster.local/billing"
+  NOTIFICATIONS_API_URL: "http://ikeda-monolith-svc.ikedadev-prod.svc.cluster.local/notifications"
