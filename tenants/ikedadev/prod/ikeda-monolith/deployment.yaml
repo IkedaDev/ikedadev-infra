@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
       - name: ikeda-monolith
-        image: ikedaharket/ikeda-monolith:prod-latest # linux/arm64 (migrar a prod-<short-sha> via CI)
+        image: ikedaharket/ikeda-monolith:prod-6deae43 # linux/arm64 (migrar a prod-<short-sha> via CI)
         imagePullPolicy: Always
         ports:
         - name: http

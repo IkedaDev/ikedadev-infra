@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
       - name: portal-bff
-        image: ikedaharket/portal-bff:prod-latest # linux/arm64 (migrar a prod-<short-sha> via CI)
+        image: ikedaharket/portal-bff:prod-6deae43 # linux/arm64 (migrar a prod-<short-sha> via CI)
         imagePullPolicy: Always
         ports:
         - name: http
