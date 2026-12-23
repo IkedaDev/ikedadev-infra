@@ -79,7 +79,7 @@ ikedadev-infra/
 - **`ikedadev-platform`** (repo externo): construye y publica `ikedaharket/ikeda-monolith` y `ikedaharket/portal-bff` (`linux/arm64`), hace bump de tags `<stage>-<short-sha>` en este repo vía CI, y aloja el cron oficial de billing en GitHub Actions (`.github/workflows/platform-billing-cron.yml`).
 - **`anami-backend` / `anami-frontend`** (repos externos): publican `ikedaharket/anami-backend` y `ikedaharket/anami-frontend`; su backend ejecuta `npx prisma migrate deploy` en `initContainers`.
 - **Cloudflare Pages & R2**: los portales/webs estáticos (ej. `portal-qa.ikedadev.com`) viven en Cloudflare Pages; el almacenamiento de media de `ikeda-monolith` usa Cloudflare R2 (`ikedadev-platform-qa` → `media-qa.ikedadev.com` en QA; `ikedadev-platform` → `kropy-media.ikedadev.com` en prod).
-- **Neon PostgreSQL (externo)**: base de datos serverless para los módulos de `ikeda-monolith` (9 URLs `*_DATABASE_URL` en `ikeda-monolith-secrets`). `anami` usa PostgreSQL in-cluster (`postgres:15` + Longhorn).
+- **PostgreSQL 16 in-cluster (`ikedadev`) y `postgres:15` (`anami`)**: `ikeda-monolith` usa **PostgreSQL 16 in-cluster** (`postgres:16-alpine` `StatefulSet` + PVC Longhorn, 10 bases con RLS, migraciones automáticas vía `initContainer` `migrate-db` con `--migrate-only` usando `postgres-secrets`, y backups diarios a Cloudflare R2 en `prod` vía `postgres-backup-r2`). `anami` usa PostgreSQL in-cluster (`postgres:15` + Longhorn).
 - **Upstash QStash**: mensajería/webhooks asíncronos consumidos por `ikeda-monolith` y `portal-bff`.
 
 ---
@@ -90,5 +90,5 @@ Antes de modificar o crear cualquier manifiesto, lee las reglas modulares obliga
 
 1. **GitOps, ArgoCD, estructura y tags:** [`.agent/rules/gitops-and-argocd.md`](.agent/rules/gitops-and-argocd.md)
 2. **Seguridad, Sealed Secrets y checklist `prod`:** [`.agent/rules/security-and-secrets.md`](.agent/rules/security-and-secrets.md)
-3. **Convenciones YAML, Traefik, probes, Neon y réplicas:** [`.agent/rules/k8s-traefik-and-neon.md`](.agent/rules/k8s-traefik-and-neon.md)
+3. **Convenciones YAML, Traefik, probes, PostgreSQL 16 y réplicas:** [`.agent/rules/k8s-traefik-and-postgres.md`](.agent/rules/k8s-traefik-and-postgres.md)
 4. **Workflow de validación pre-commit (`/validate`):** [`.agent/workflows/validate.md`](.agent/workflows/validate.md)

@@ -16,6 +16,37 @@ spec:
       labels:
         app: ikeda-monolith
     spec:
+      initContainers:
+      - name: migrate-db
+        image: ikedaharket/ikeda-monolith:qa-095a39f
+        imagePullPolicy: Always
+        args: ["--migrate-only"]
+        env:
+        - name: MIGRATE_PG_HOST
+          value: "postgres-svc.ikedadev-qa.svc.cluster.local"
+        - name: MIGRATE_PG_PORT
+          value: "5432"
+        - name: MIGRATE_PG_SSLMODE
+          value: "disable"
+        - name: MIGRATE_PG_USER
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secrets
+              key: POSTGRES_USER
+        - name: MIGRATE_PG_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secrets
+              key: POSTGRES_PASSWORD
+        - name: RUST_LOG
+          value: "info"
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "192Mi"
+            cpu: "300m"
       containers:
       - name: ikeda-monolith
         image: ikedaharket/ikeda-monolith:qa-095a39f # linux/arm64 (migrar luego a qa-<short-sha>)

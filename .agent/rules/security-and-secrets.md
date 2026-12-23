@@ -18,7 +18,7 @@ kubectl create secret generic <nombre-secreto> \
 
 ## 2. Aislamiento Total de Credenciales por Ambiente
 `qa` y `prod` **jamás** comparten credenciales ni recursos de datos:
-- **Bases de datos Neon (`ikeda-monolith`):** Proyectos/branches y cadenas `*_DATABASE_URL` (`IDENTITY`, `CRM`, `EVENTS`, `CATALOG`, `BOOKINGS`, `CONTENT`, `MEDIA`, `BILLING`, `NOTIFICATIONS`) completamente independientes entre `qa` y `prod`.
+- **PostgreSQL 16 in-cluster (`ikeda-monolith`):** StatefulSet (`postgres`), PVC Longhorn, `postgres-secrets` (credenciales de superusuario/migración usadas **exclusivamente** por `postgres`, `initContainer` `migrate-db` y `postgres-backup-r2`) e `ikeda-monolith-secrets` (10 cadenas `*_DATABASE_URL`: `IDENTITY`, `CRM`, `EVENTS`, `CATALOG`, `BOOKINGS`, `CONTENT`, `MEDIA`, `BILLING`, `NOTIFICATIONS`, `OFFERS` con rol de aplicación `ikeda_app` `NOBYPASSRLS`) completamente independientes entre `ikedadev-qa` y `ikedadev-prod`. **El contenedor principal `ikeda-monolith` jamás debe montar `postgres-secrets`.**
 - **PostgreSQL in-cluster (`anami`):** `postgres-db-secrets` y `anami-backend-secrets` distintos entre `anami-masoterapia-qa` y `anami-masoterapia-prod`.
 - **Firmas y autenticación:** `JWT_PRIVATE_KEY_PEM` (par RSA independiente), `JWT_KEY_ID` distinto por ambiente (ej. `ikeda-qa-key-1` vs `ikeda-prod-key-1`), `PLATFORM_ADMIN_API_KEY` único por stage.
 - **Storage y mensajería:** Buckets y llaves de **Cloudflare R2** (`R2_BUCKET_NAME`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`), tokens/signing keys de **Upstash QStash**, `NOTIFICATIONS_ENCRYPTION_KEY`, `PREVIEW_TOKEN_SECRET` y `BILLING_OUTBOUND_WEBHOOK_SECRET` aislados por ambiente.
