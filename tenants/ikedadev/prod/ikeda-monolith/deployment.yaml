@@ -128,6 +128,11 @@ spec:
             secretKeyRef:
               name: ikeda-monolith-secrets
               key: BILLING_ENCRYPTION_KEY
+        - name: IDENTITY_ENCRYPTION_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: IDENTITY_ENCRYPTION_KEY
         - name: BILLING_OUTBOUND_WEBHOOK_SECRET
           valueFrom:
             secretKeyRef:

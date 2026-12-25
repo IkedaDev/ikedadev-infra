@@ -65,6 +65,11 @@ spec:
             secretKeyRef:
               name: ikeda-monolith-secrets
               key: BILLING_ENCRYPTION_KEY
+        - name: IDENTITY_ENCRYPTION_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ikeda-monolith-secrets
+              key: IDENTITY_ENCRYPTION_KEY
         - name: R2_ACCESS_KEY_ID
           valueFrom:
             secretKeyRef:
