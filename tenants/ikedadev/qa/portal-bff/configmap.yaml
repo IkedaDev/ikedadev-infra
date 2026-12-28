@@ -20,3 +20,5 @@ data:
   MEDIA_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/media"
   BILLING_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/billing"
   NOTIFICATIONS_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/notifications"
+  OFFERS_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/offers"
+  INVENTORY_API_URL: "http://ikeda-monolith-svc.ikedadev-qa.svc.cluster.local/inventory"
