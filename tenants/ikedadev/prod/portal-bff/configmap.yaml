@@ -6,7 +6,6 @@ metadata:
 data:
   NODE_ENV: "production"
   PORT: "8080"
-  GCP_IAM_AUTH: "false"
   BFF_PUBLIC_URL: "https://kropy-bff.ikedadev.com"
   WEB_APP_URL: "https://kropy-portal.ikedadev.com"
   PORTAL_PUBLIC_URL: "https://kropy-portal.ikedadev.com"

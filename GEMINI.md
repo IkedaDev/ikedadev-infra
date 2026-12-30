@@ -92,3 +92,4 @@ Antes de modificar o crear cualquier manifiesto, lee las reglas modulares obliga
 2. **Seguridad, Sealed Secrets y checklist `prod`:** [`.agent/rules/security-and-secrets.md`](.agent/rules/security-and-secrets.md)
 3. **Convenciones YAML, Traefik, probes, PostgreSQL 16 y réplicas:** [`.agent/rules/k8s-traefik-and-postgres.md`](.agent/rules/k8s-traefik-and-postgres.md)
 4. **Workflow de validación pre-commit (`/validate`):** [`.agent/workflows/validate.md`](.agent/workflows/validate.md)
+5. **Arquitectura Cloudflare (3 cuentas, Workers/Pages, Watch Paths, WAF, orquestador):** [`docs/cloudflare-architecture.md`](docs/cloudflare-architecture.md)
