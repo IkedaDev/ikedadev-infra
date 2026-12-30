@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
       - name: portal-bff
-        image: ikedaharket/portal-bff:qa-953de95 # linux/arm64 (migrar luego a qa-<short-sha>)
+        image: ikedaharket/portal-bff:qa-ddd5165 # linux/arm64 (migrar luego a qa-<short-sha>)
         imagePullPolicy: Always
         ports:
         - name: http
