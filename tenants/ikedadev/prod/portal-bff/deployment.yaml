@@ -37,6 +37,16 @@ spec:
             secretKeyRef:
               name: portal-bff-secrets
               key: BILLING_OUTBOUND_WEBHOOK_SECRET
+        - name: CLOUDFLARE_API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: portal-bff-secrets
+              key: CLOUDFLARE_API_TOKEN
+        - name: KROPY_TENANTS_GITHUB_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: portal-bff-secrets
+              key: KROPY_TENANTS_GITHUB_TOKEN
         livenessProbe:
           httpGet:
             path: /health
