@@ -33,3 +33,4 @@ data:
   CLOUDFLARE_BUILD_TOKEN_UUID: "babef3ad-6070-43c6-9ae3-2a263f5dbe18"
   CLOUDFLARE_GIT_BRANCH: "main"
   IKEDA_PUBLIC_API_URL: "https://kropy-platform.ikedadev.com"
+  CLOUDFLARE_DOMAIN_SUFFIX: ""
